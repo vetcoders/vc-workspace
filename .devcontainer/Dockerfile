@@ -1,7 +1,7 @@
 # vc-workspace devcontainer — Debian 13 Trixie base
 # Full vibecrafted runtime with multi-agent CLI surface
-# Designed for tailnet hosts: dev container can be pulled from any tailnet
-# node, host's ~/.ssh/ is mounted for cross-host operations.
+# Designed for networked hosts: dev container can be pulled from any host,
+# host's ~/.ssh/ is mounted for cross-host operations.
 
 FROM debian:trixie-slim
 
@@ -129,7 +129,7 @@ RUN set -e \
 
 # ── ssh config bridge: predefine mount points ─────────────────────────────
 # Host's ~/.ssh/ will be bind-mounted at runtime (read-only) for cross-host
-# tailnet operations (ssh <host> for any Host in ~/.ssh/config).
+# ssh operations (ssh <host> for any Host in ~/.ssh/config).
 RUN chmod 700 /home/${USER}/.ssh
 
 # ── Switch back to root for system-wide installs of agent CLIs ────────────

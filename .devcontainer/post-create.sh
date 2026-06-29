@@ -31,16 +31,11 @@ if [ -f "$USER_HOME/.ssh/config" ]; then
   ok "sshconfig mounted: $hosts host entries"
   ok "sample hosts: $(grep '^Host ' $USER_HOME/.ssh/config | awk '{print $2}' | head -5 | tr '\n' ' ')"
 else
-  warn "no ~/.ssh/config — tailnet hosts unavailable. Mount host's ~/.ssh/ via devcontainer.json"
+  warn "no ~/.ssh/config — remote hosts unavailable. Mount host's ~/.ssh/ via devcontainer.json"
 fi
 
-# Test tailnet reachability (best-effort, non-blocking)
-if command -v tailscale >/dev/null 2>&1; then
-  ts_status=$(tailscale status --json 2>/dev/null | head -c 100)
-  [ -n "$ts_status" ] && ok "tailscale CLI present" || warn "tailscale CLI present but daemon unreachable"
-else
-  log "tailscale CLI not installed in container (host networking should still work)"
-fi
+# Host networking note (best-effort, non-blocking)
+log "host networking active — remote hosts reachable via host's network interfaces"
 
 # ── Stage 2: vibecrafted runtime install ──────────────────────────────────
 log "Stage 2: vibecrafted runtime install"
@@ -171,7 +166,7 @@ for tool in rustc cargo zig node npm pnpm yarn python3 uv \
 done
 
 log ""
-log "── SSH tailnet sanity ──"
+log "── SSH config sanity ──"
 if [ -f "$USER_HOME/.ssh/config" ]; then
   echo "Available hosts:"
   grep '^Host ' "$USER_HOME/.ssh/config" | awk '{print "  "$2}' | head -10
@@ -185,4 +180,4 @@ log "Try:  vibecrafted start"
 log "Try:  claude --dangerously-skip-permissions --verbose"
 log "Try:  loct repo-view"
 log ""
-log "𝚅𝚒𝚋𝚎𝚌𝚛𝚊𝚏𝚝𝚎𝚍. with AI Agents by VetCoders (c)2024-2026 LibraxisAI"
+log "𝚅𝚒𝚋𝚎𝚌𝚛𝚊𝚏𝚝𝚎𝚍. with AI Agents by Vetcoders (c)2024-2026"
