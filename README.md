@@ -1,7 +1,7 @@
 # vc-workspace
 
 **Full vibecrafted runtime + multi-agent surface** for Modal, GitHub Codespaces,
-local devcontainers, and any Debian-based host. Tailnet-aware via host
+local devcontainers, and any Debian-based host. SSH-config-aware via host
 sshconfig mount.
 
 Two ways to use it:
@@ -10,7 +10,7 @@ Two ways to use it:
    container (quick, no IDE integration).
 2. **Devcontainer** — open this folder in VS Code → "Reopen in Container".
    Full Debian Trixie image with vibecrafted runtime, multi-agent surface,
-   tailnet sshconfig, Rust+TS+Python toolchains, pre-staged VS Code extensions.
+   host sshconfig, Rust+TS+Python toolchains, pre-staged VS Code extensions.
 
 ## Quick start
 
@@ -78,30 +78,29 @@ fails during image build / bootstrap, the install errors out:
 See [vibecrafted.io/aicx](https://vibecrafted.io/aicx) for the AICX
 representation layer (use cases, comparison vs `aictx`, what becomes visible).
 
-## Tailnet / sshconfig integration
+## SSH config integration
 
 The devcontainer mounts the host's `~/.ssh/` **read-only** at `/home/vc/.ssh/`.
-Any tailnet host defined in your sshconfig is reachable from inside the
+Any host defined in your sshconfig is reachable from inside the
 container:
 
 ```bash
 # Inside the devcontainer:
-ssh <your-tailnet-host>
+ssh <your-host>
 # Any Host entry from your ~/.ssh/config is reachable
 ```
 
-The container uses `--network=host` so tailscale interface, DNS, and routing
-from the host work transparently. No tailscale daemon needed inside the
-container.
+The container uses `--network=host` so the host's network interfaces, DNS, and
+routing work transparently inside the container.
 
-For Codespaces / Modal / other remote runtimes that don't expose tailnet:
-mount your sshconfig as a workspace file or use a tailnet sidecar.
+For Codespaces / Modal / other remote runtimes with restricted networking:
+mount your sshconfig as a workspace file.
 
 ## Devcontainer mounts
 
 | Mount | Purpose |
 |---|---|
-| `~/.ssh` → `/home/vc/.ssh` (RO) | tailnet sshconfig + identity |
+| `~/.ssh` → `/home/vc/.ssh` (RO) | host sshconfig + identity |
 | `~/.cargo` → `/home/vc/.cargo` | Rust state persistence |
 | `~/.rustup` → `/home/vc/.rustup` | Rust toolchain persistence |
 | `~/.vibecrafted` → `/home/vc/.vibecrafted` | vibecrafted state |
@@ -174,9 +173,8 @@ and continue.
   bare-metal host or a KVM-passthrough VM for sandbox execution.
 - **`--dangerously-skip-permissions`** is a Claude Code flag — use only inside
   a real sandbox / disposable container, never on a host with sensitive data.
-- **`--network=host`** in the devcontainer is required for tailnet access.
-  If you don't want host networking, drop the `runArgs` entry and lose tailnet
-  reachability.
+- **`--network=host`** in the devcontainer gives the container the host's
+  network. If you don't want host networking, drop the `runArgs` entry.
 - The script is **idempotent**: re-running skips already-installed tools.
 
 ## Sister projects

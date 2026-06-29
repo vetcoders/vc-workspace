@@ -14,7 +14,7 @@ echo ""
 # SSH config quick check
 if [ -f "$HOME/.ssh/config" ]; then
   hosts=$(grep -c '^Host ' "$HOME/.ssh/config" 2>/dev/null || echo 0)
-  printf "${G}  ✓${N} sshconfig: %s tailnet hosts\n" "$hosts"
+  printf "${G}  ✓${N} sshconfig: %s ssh hosts\n" "$hosts"
 else
   printf "${Y}  ⚠${N} sshconfig not mounted\n"
 fi
@@ -37,4 +37,4 @@ echo "Quick start:"
 echo "  vibecrafted start              # operator session"
 echo "  claude                          # claude code"
 echo "  loct repo-view .                # structural map"
-echo "  ssh <host>                      # tailnet hop (any Host from ~/.ssh/config)"
+echo "  ssh <host>                      # ssh hop (any Host from ~/.ssh/config)"

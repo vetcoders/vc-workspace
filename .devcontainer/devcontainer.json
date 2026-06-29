@@ -1,6 +1,6 @@
 {
   "$schema": "https://raw.githubusercontent.com/devcontainers/spec/main/schemas/devContainer.schema.json",
-  "name": "vc-workspace — vibecrafted runtime (Trixie + multi-agent + tailnet)",
+  "name": "vc-workspace — vibecrafted runtime (Trixie + multi-agent + host-net)",
   "build": {
     "dockerfile": "Dockerfile",
     "context": "..",
@@ -16,7 +16,7 @@
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
 
-  "// MOUNTS": "Host's ~/.ssh/ mounted read-only for tailnet/sshconfig access. Cargo + rustup persistence between rebuilds.",
+  "// MOUNTS": "Host's ~/.ssh/ mounted read-only for sshconfig access. Cargo + rustup persistence between rebuilds.",
   "mounts": [
     "source=${localEnv:HOME}/.ssh,target=/home/vc/.ssh,type=bind,consistency=cached,readonly",
     "source=${localEnv:HOME}/.cargo,target=/home/vc/.cargo,type=bind,consistency=cached",
@@ -31,11 +31,11 @@
   "containerEnv": {
     "VC_WORKSPACE": "/workspace",
     "VIBECRAFTED_HOME": "/home/vc/.vibecrafted",
-    "VC_TAILNET_MODE": "1",
+    "VC_HOSTNET_MODE": "1",
     "EDITOR": "vim"
   },
 
-  "// NETWORK": "Host networking lets the container reach tailnet peers directly via host's tailscale interface.",
+  "// NETWORK": "Host networking lets the container use the host's network interfaces directly.",
   "runArgs": [
     "--init",
     "--network=host",
